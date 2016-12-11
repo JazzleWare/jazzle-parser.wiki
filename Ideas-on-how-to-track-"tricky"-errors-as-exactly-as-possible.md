@@ -2,7 +2,7 @@ Hi
 
 Before we begin, let's go over a few definitions.
 
-A "potpat" is a node that has the potential of becoming an assignment- and/or a binding-pattern -- these nodes are`MemberExpression`, `AssignmentExpression`, `ObjectExpression`, `Property` (almost), `Identifier`, and `ArrayExpression`; please not though, that while `[a]` is a `potpat`, `-[a]` is not, because it can't appear at left of an assignment.
+A "potpat" is a node that has the potential of becoming an assignment- and/or a binding-pattern -- these nodes are`MemberExpression`, `AssignmentExpression`, `ObjectExpression`, `Property` (almost), `Identifier`, and `ArrayExpression`; please note though, that while `[a]` is a `potpat`, `-[a]` is not, because it can't appear at left of an assignment.
 
 A "parpos" node is a node that can be an arrow parameter. in `([a, { b = [[e], l] = 12}])`, `a` and `b` are parpos nodes; in `-([a])`, there is no parpos, because the `-` behind the `(` will make it impossible for the paren to serve as the parameter list of an arrow function.
 
