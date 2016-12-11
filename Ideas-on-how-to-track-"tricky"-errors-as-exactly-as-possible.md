@@ -87,8 +87,10 @@ Jazzle is currently using multiple variables (`firstYS`, `parenYS`, `firstElemWi
 
 I believe a more straightforward (and more lightweight) approach has got to be found.
 
-As an analogy, there are two ways for counting sheep"
+As an analogy, there are two ways for counting sheep:
+
 One is to count the hooves, and divide the result by 4; this approach needs top-notch counting skills.
+
 The other is to count the heads; even I can do it.
 
 But looks like jazzle in its current state is counting the hooves, and that is why I've written this note-to-myself.
