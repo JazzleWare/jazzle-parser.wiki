@@ -6,7 +6,7 @@ A "potpat" is a node that has the potential of becoming an assignment- and/or a 
 
 A "parpos" node is a node that can be an arrow parameter. in `([a, { b = [[e], l] = 12}])`, `a` and `b` are parpos nodes; in `-([a])`, there is no parpos, because the `-` behind the `(` will make it impossible for the paren to serve as the parameter list of an arrow function.
 
-A "tricky" situation (as I have no other name for it) is, broadly, a situation in which the node is _probably_ an error, but its erroneousness can not be ascertained.
+A "tricky" situation (as I have no other name for it) is, broadly speaking, a situation in which the node is _probably_ an error, but its erroneousness can not be ascertained.
 
 consider the following cases:
 ```js
