@@ -60,9 +60,9 @@ function* l() {
 ```
 
 To generalize
-  a. container node, that is, `ArrayExpressions` and `ObjectExpressions, that can be at an assignment's left hand side, should maintain an "error state" for when they turn out to be patterns, and another for when they turn out to be actual expressions.
+    a. container node, that is, `ArrayExpressions` and `ObjectExpressions, that can be at an assignment's left hand side, should maintain an "error state" for when they turn out to be patterns, and another for when they turn out to be actual expressions.
 
-  b. the parentheses that are in the syntactic position of an arrow parameter list (like `(a, b)`, but not `-(a,b)`) should maintain an "error state" for when they turn out to be parameter lists, and one for when they turn out to be actual expressions.
+    b. the parentheses that are in the syntactic position of an arrow parameter list (like `(a, b)`, but not `-(a,b)`) should maintain an "error state" for when they turn out to be parameter lists, and one for when they turn out to be actual expressions.
 
 There is also an extreme case; considering we are in a generator, what should the error for the following code be?
 ```js
