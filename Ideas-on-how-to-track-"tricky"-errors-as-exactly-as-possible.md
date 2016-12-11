@@ -1,4 +1,5 @@
 Hi
+
 Before we begin, let's go over a few definitions.
 
 A "potpat" is a node that has the potential of becoming an assignment- and/or a binding-pattern -- these nodes are`MemberExpression`, `AssignmentExpression`, `ObjectExpression`, `Property` (almost), `Identifier`, and `ArrayExpression`; please not though, that while `[a]` is a `potpat`, `-[a]` is not, because it can't appear at left of an assignment.
