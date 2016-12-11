@@ -61,9 +61,37 @@ function* l() {
 
 To generalize,
 
-* container nodes, that is, `ArrayExpressions` and `ObjectExpressions`, that can be at an assignment's left hand side, should maintain an "error state" for when they turn out to be patterns, and another for when they turn out to be actual expressions.
+* container nodes, that is, `ArrayExpressions` and `ObjectExpressions`, that can be at an assignment's left hand side, should maintain an "error state" for when they turn out to be binding patterns (if they are also parpos), another one for when they turn out to be assignment patterns, and yet another one for when they turn out to be actual expressions.
 
-* the parentheses that are in the syntactic position of an arrow parameter list (like `(a, b)`, but not `-(a,b)`) should maintain an "error state" for when they turn out to be parameter lists, and one for when they turn out to be actual expressions.
+Exmpale:
+
+Actual code:
+```js
+"use strict";
+[[arguments], [eval=12]] = 12
+```
+
+Marking process:
+```js
+1:[                  
+// paren1: null assig1: null simple1: null
+  10:[                 
+  // paren10: null assig10: null simple10: null
+    100:arguments        
+    // paren100: null assig100: (arguments)@[ea-assig|arguments] simple100: null
+  // paren10: null assig10: (arguments)@[ea-assig|arguments] simple10: null
+  ] // <p:a:s> = <null:[arguments]@[ea-assig|arguments]:null>
+// paren1: null assig1:[arguments]@(ea-assig|arguments) simple1:null
+  11:[  
+  paren11: null assig11: null simple11:null
+    111:eval 
+    // paren111: null assig111:eval@(ea-assig|eval) simple111: null
+      =        
+      // paren111a: null assig111a: eval@(ea-assig|eval) simple111a: eval@(ea-assig|eval)
+      12
+  ] // <p:a:s> = <null:[eval=12]@(ea-assig|eval):[eval=12]@(ea-assig|eval)>
+] // paren1: null assig1:[arguments]@(ea-assig|arguments) simple1:[eval=12]@(ea-assig|eval)
+```
 
 There is also an extreme case; considering we are in a generator, what should the error for the following code be?
 ```js
